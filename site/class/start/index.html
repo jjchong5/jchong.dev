@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New here? Start on this page</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/class/class.css">
+<script src="/class/class.js" defer></script>
+</head>
+<body class="">
+<main><p class="top"><a href="/class/">All classes</a></p><h1 id="new-here-start-on-this-page">New here? Start on this page</h1>
+<p>Work through this at your own speed while the class goes on. When you reach the end, you can join the class steps. Raise your hand any time you are stuck for more than five minutes.</p>
+<h2 id="1-check-what-you-have">1. Check what you have</h2>
+<ul>
+<li>A laptop: macOS 13 or later, Windows 10 or later, or Linux.</li>
+<li>The wifi working.</li>
+<li>An account that can use Claude Code: a paid Claude plan, or a Claude Console account with credit. <strong>No account? Don't buy one just for tonight.</strong> Sit with someone who has one and work as a pair.</li>
+</ul>
+<h2 id="2-open-a-terminal">2. Open a terminal</h2>
+<p>A terminal is a window where you type commands instead of clicking.</p>
+<ul>
+<li><strong>Mac:</strong> press <code>Cmd</code> + <code>Space</code>, type <code>Terminal</code>, press <code>Enter</code>.</li>
+<li><strong>Windows:</strong> press the <code>Windows</code> key, type <code>PowerShell</code>, press <code>Enter</code>.</li>
+</ul>
+<p>Type this and press <code>Enter</code>. It prints the folder you are in.</p>
+<pre><code>pwd
+</code></pre>
+<h2 id="3-install-claude-code">3. Install Claude Code</h2>
+<p>Copy the line for your computer, paste it into the terminal, and press <code>Enter</code>. It can look stuck while it downloads. Give it a few minutes.</p>
+<p><strong>Mac or Linux</strong></p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code>irm https://claude.ai/install.ps1 | iex
+</code></pre>
+<p>Now <strong>close the terminal and open a new one</strong>, then check that it worked:</p>
+<pre><code>claude --version
+</code></pre>
+<p>You should see a version number. If it says <code>claude</code> is not found, use the <a href="https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation">official fix</a> or raise your hand.</p>
+<h2 id="4-make-a-folder-and-sign-in">4. Make a folder and sign in</h2>
+<pre><code>mkdir first-build
+cd first-build
+claude
+</code></pre>
+<p>The first time, it opens your browser so you can sign in. Then come back to the terminal.</p>
+<h2 id="5-say-hello">5. Say hello</h2>
+<p>Type this to Claude:</p>
+<pre><code>I'm new to this. In three short sentences, what can you do in this folder, and what will you ask me before doing?
+</code></pre>
+<p>If you got an answer, you have caught up. <a href="/class/1/">Go to the class steps</a>.</p>
+<h2 id="four-rules-for-tonight">Four rules for tonight</h2>
+<ol>
+<li><strong>Read before you approve.</strong> Claude asks before it changes files or runs commands. If you don't understand a request, ask it to explain.</li>
+<li><strong>Never paste a password or key</strong> into the chat.</li>
+<li><strong>Stay in your practice folder.</strong> Don't start Claude in a folder with private or work files.</li>
+<li><strong>Press <code>Esc</code> to stop it</strong> at any time.</li>
+</ol>
+<h2 id="read-more-later">Read more later</h2>
+<p>Phillip Wessels' beginner posts cover each of these properly:</p>
+<ul>
+<li><a href="https://pawper.dev/l/operating-systems-terminals-shells/">Operating systems, terminals and shells</a></li>
+<li><a href="https://pawper.dev/l/the-command-line/">The command line</a></li>
+<li><a href="https://pawper.dev/l/editors-ides-installing-vs-code/">Installing VS Code</a></li>
+<li><a href="https://pawper.dev/l/guide-password-management-cybersecurity-beginners/">Passwords and basic security</a></li>
+<li><a href="https://pawper.dev/l/llms-ai-claude-tools/">AI and LLM tools</a></li>
+</ul>
+<p>Claude's own <a href="https://code.claude.com/docs/en/terminal-guide">terminal guide</a> and <a href="https://code.claude.com/docs/en/quickstart">quickstart</a> are good too.</p></main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build something small with a coding agent</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/class/class.css">
+<script src="/class/class.js" defer></script>
+</head>
+<body class="">
+<main>
+<p class="top"><a href="/class/">All classes</a> <a href="/class/1/slides/">Slides</a></p>
+<h1>Build something small with a coding agent</h1>
+<p class="meta">Date to be decided · Place to be decided</p>
+<p class="draft">Placeholder class. Not scheduled.</p>
+<p class="new"><a href="/class/start/">Never used a terminal or a coding agent? Start here first.</a></p>
+<p>You will leave with a small web page that does one useful thing for you. Already comfortable? Do the <strong>Go further</strong> line in each step.</p>
+<h2 id="1-pick-something-you-repeat-10-min">1. Pick something you repeat (10 min)</h2>
+<p>Choose a small task you did at least twice this month. Splitting a bill, planning meals and turning messy notes into a checklist are all a good size.</p>
+<p>Finish this sentence: <em>"I want a page where I put in ___ and get ___."</em></p>
+<p><strong>Go further:</strong> pick something with awkward input, such as a messy spreadsheet export.</p>
+<h2 id="2-open-an-empty-folder-5-min">2. Open an empty folder (5 min)</h2>
+<pre><code>mkdir my-tool
+cd my-tool
+claude
+</code></pre>
+<h2 id="3-agree-on-a-plan-first-10-min">3. Agree on a plan first (10 min)</h2>
+<p>Paste this and fill in the blanks:</p>
+<pre><code>I want a single web page where I put in ___ and get ___.
+Use one index.html file with no installs and no outside services.
+Before writing anything, ask me up to three questions, then show me a short plan.
+</code></pre>
+<p><strong>Go further:</strong> ask for two different plans and make Claude argue against each one.</p>
+<h2 id="4-build-it-and-open-it-15-min">4. Build it and open it (15 min)</h2>
+<pre><code>The plan looks good. Build it, then tell me how to open it.
+</code></pre>
+<p>Use the page with real input. Write down the first thing that annoys you.</p>
+<h2 id="5-change-one-thing-at-a-time-20-min">5. Change one thing at a time (20 min)</h2>
+<p>Say what you saw and what you wanted:</p>
+<pre><code>When I ___, I see ___. I expected ___. Fix only that.
+</code></pre>
+<p><strong>Go further:</strong> ask Claude to write a few tests first, then make the change.</p>
+<h2 id="6-check-its-work-10-min">6. Check its work (10 min)</h2>
+<pre><code>List what this page does with the information I type in. Does anything leave my computer? Show me the lines that prove it.
+</code></pre>
+<p>Then try to break it: leave a box empty, type a huge number, paste in an emoji.</p>
+<p><strong>Go further:</strong> type <code>/usage</code> to see what this session used.</p>
+<h2 id="7-show-someone-20-min">7. Show someone (20 min)</h2>
+<p>Swap laptops with a neighbor. Watch them use your page and don't explain it. Then anyone who wants to can show theirs to the room.</p>
+<h2 id="finished-early">Finished early?</h2>
+<ul>
+<li>Add a feature your neighbor asked for.</li>
+<li>Help someone on the <a href="/class/start/">beginner page</a>.</li>
+<li>Ask Claude to write a <code>CLAUDE.md</code> file, the notes it reads each time it starts in this folder.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f7; --surface: #fff; --ink: #0b0b0b; --soft: #52514e; --line: #d9d8d0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0d0d0d; --surface: #1a1a19; --ink: #fff; --soft: #c3c2b7; --line: #3a3a37; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background: var(--page); line-height: 1.6; font-size: 1.05rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #2a78d6; outline-offset: 3px; }
+main { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 5rem; }
+h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { margin-top: 2.5rem; line-height: 1.25; }
+.top { display: flex; gap: 1.25rem; margin: 0; }
+.meta, .draft { color: var(--soft); margin: .25rem 0; }
+.draft { font-style: italic; }
+.new { margin: 1.5rem 0; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.classes { list-style: none; padding: 0; }
+.classes a { font-size: 1.15rem; font-weight: 600; }
+code { font-family: ui-monospace, Consolas, Menlo, monospace; font-size: .92em; }
+pre {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 1rem; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.code { margin: 1rem 0; }
+.code button { margin-top: .4rem; min-height: 44px; }
+button {
+  font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: .4rem 1rem; cursor: pointer;
+}
+
+/* Projector deck: always light, which reads best in a lit room */
+.deck {
+  color-scheme: light; --page: #fff; --surface: #f4f4f1; --ink: #0b0b0b; --soft: #52514e; --line: #d9d8d0;
+  background: #fff; height: 100dvh; display: flex; flex-direction: column; font-size: clamp(1.1rem, 2.6vw, 2.4rem);
+}
+.deck section { display: none; flex: 1; min-height: 0; overflow: auto; padding: 4vh 6vw; flex-direction: column; justify-content: safe center; }
+.deck section.on { display: flex; }
+.deck h1 { font-size: 2em; margin: 0 0 .5em; }
+.deck p { margin: .4em 0; }
+.codes { display: flex; gap: 8vw; }
+.codes a { display: flex; flex-direction: column; text-decoration: none; line-height: 1.35; }
+.qr { width: min(36vw, 50vh); background: #fff; margin-left: -1vh; }
+.codes span { color: var(--soft); font-size: .8em; }
+.deck footer {
+  display: flex; justify-content: space-between; align-items: center; padding: .6rem 6vw;
+  font-size: max(1rem, .6em); color: var(--soft); border-top: 1px solid var(--line);
+}
+.deck footer button { min-width: 44px; min-height: 44px; margin-left: .5rem; font-size: 1rem; }
+@media (max-width: 600px) {
+  .codes { flex-direction: column; gap: 1.5rem; }
+  .deck section.on { justify-content: flex-start; }
+}
+@media print {
+  .deck { display: block; height: auto; }
+  .deck section { display: flex; height: 100vh; break-after: page; }
+  .deck footer, .code button { display: none; }
+}
