@@ -8,64 +8,134 @@
 <link rel="stylesheet" href="/class/class.css">
 <script src="/class/class.js" defer></script>
 </head>
-<body class="">
-<main><p class="top"><a href="/class/">All classes</a></p><h1 id="new-here-start-on-this-page">New here? Start on this page</h1>
-<p>Work through this at your own speed while the class goes on. When you reach the end, you can join the class steps. Raise your hand any time you are stuck for more than five minutes.</p>
-<h2 id="1-check-what-you-have">1. Check what you have</h2>
-<ul>
-<li>A laptop: macOS 13 or later, Windows 10 or later, or Linux.</li>
-<li>The wifi working.</li>
-<li>An account that can use Claude Code: a paid Claude plan, or a Claude Console account with credit. <strong>No account? Don't buy one just for tonight.</strong> Sit with someone who has one and work as a pair.</li>
-</ul>
-<h2 id="2-open-a-terminal">2. Open a terminal</h2>
-<p>A terminal is a window where you type commands instead of clicking.</p>
-<ul>
-<li><strong>Mac:</strong> press <code>Cmd</code> + <code>Space</code>, type <code>Terminal</code>, press <code>Enter</code>.</li>
-<li><strong>Windows:</strong> press the <code>Windows</code> key, type <code>PowerShell</code>, press <code>Enter</code>.</li>
-</ul>
-<p>Type this and press <code>Enter</code>. It prints the folder you are in.</p>
-<pre><code>pwd
-</code></pre>
-<h2 id="3-install-claude-code">3. Install Claude Code</h2>
-<p>Copy the line for your computer, paste it into the terminal, and press <code>Enter</code>. It can look stuck while it downloads. Give it a few minutes.</p>
-<p><strong>Mac or Linux</strong></p>
-<pre><code>curl -fsSL https://claude.ai/install.sh | bash
-</code></pre>
-<p><strong>Windows (PowerShell)</strong></p>
-<pre><code>irm https://claude.ai/install.ps1 | iex
-</code></pre>
-<p>Now <strong>close the terminal and open a new one</strong>, then check that it worked:</p>
-<pre><code>claude --version
-</code></pre>
-<p>You should see a version number. If it says <code>claude</code> is not found, use the <a href="https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation">official fix</a> or raise your hand.</p>
-<h2 id="4-make-a-folder-and-sign-in">4. Make a folder and sign in</h2>
+<body class="start">
+<div class="progress" aria-live="polite"><div class="track"><div id="bar"></div></div><span id="pcount">0 of 5 done</span></div>
+
+<main>
+<p class="top"><a href="/class/">&larr; All classes</a></p>
+
+<header class="hero">
+  <h1>New here? <span class="wave">👋</span><br>You're in the right place.</h1>
+  <p class="lead">No experience needed. Do these five small steps at your own speed while the class gets going. Each one is a copy and paste.</p>
+  <ul class="chips">
+    <li>⏱ About 10 to 20 minutes</li>
+    <li>💻 Any laptop</li>
+    <li>🙋 Stuck? Raise your hand</li>
+  </ul>
+</header>
+
+<section class="picker" aria-labelledby="pick">
+  <h2 id="pick">What kind of computer do you have?</h2>
+  <p>Pick one, and this page will only show you what you need.</p>
+  <div class="osbtns">
+    <button class="osbtn" data-os="mac" aria-pressed="false">🍎 Mac</button>
+    <button class="osbtn" data-os="win" aria-pressed="false">🪟 Windows</button>
+    <button class="osbtn" data-os="linux" aria-pressed="false">🐧 Linux</button>
+  </div>
+</section>
+
+<section class="card" id="s1">
+  <div class="num">1</div>
+  <div class="body">
+    <h2>Check you have what you need</h2>
+    <ul class="ticks">
+      <li>💻 A laptop (Mac, Windows or Linux)</li>
+      <li>📶 Wifi that works</li>
+      <li>🔑 An account that can use Claude Code: a paid Claude plan, or a Claude Console account with credit</li>
+    </ul>
+    <div class="note tip"><strong>No account? No problem.</strong> Please don't buy one just for tonight. Sit next to someone who has one and work as a pair.</div>
+    <label class="done"><input type="checkbox"> <span>I'm ready</span></label>
+  </div>
+</section>
+
+<section class="card" id="s2">
+  <div class="num">2</div>
+  <div class="body">
+    <h2>Open your terminal</h2>
+    <p>A terminal is just a window where you <em>type</em> instead of click. It looks serious, but it's only a text box.</p>
+    <div class="os" data-os="mac"><p class="how"><strong>On a Mac:</strong> press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type <kbd>Terminal</kbd>, press <kbd>Enter</kbd>.</p></div>
+    <div class="os" data-os="win"><p class="how"><strong>On Windows:</strong> press the <kbd>Windows</kbd> key, type <kbd>PowerShell</kbd>, press <kbd>Enter</kbd>.</p></div>
+    <div class="os" data-os="linux"><p class="how"><strong>On Linux:</strong> open your apps menu and search for <kbd>Terminal</kbd>.</p></div>
+    <p>Try it. Type this and press <kbd>Enter</kbd>:</p>
+<pre><code>pwd</code></pre>
+    <div class="note see"><strong>You should see</strong> the name of a folder. That's where you are right now. Nothing can break.</div>
+    <label class="done"><input type="checkbox"> <span>My terminal is open</span></label>
+  </div>
+</section>
+
+<section class="card" id="s3">
+  <div class="num">3</div>
+  <div class="body">
+    <h2>Install Claude Code</h2>
+    <p>Copy the line below, paste it into your terminal, and press <kbd>Enter</kbd>.</p>
+    <div class="os" data-os="mac linux"><p class="how"><strong>Mac or Linux:</strong></p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
+    <div class="os" data-os="win"><p class="how"><strong>Windows:</strong></p>
+<pre><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
+    <div class="note tip"><strong>It may look stuck.</strong> It isn't. It's downloading. Give it a few minutes.</div>
+    <p>When it finishes, <strong>close the terminal and open a new one</strong> (same way as step 2). Then check it worked:</p>
+<pre><code>claude --version</code></pre>
+    <div class="note see"><strong>You should see</strong> a version number.</div>
+    <div class="note stuck"><strong>It says <code>claude</code> not found?</strong> Try the <a href="https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation">official fix</a>, or raise your hand.</div>
+    <label class="done"><input type="checkbox"> <span>I see a version number</span></label>
+  </div>
+</section>
+
+<section class="card" id="s4">
+  <div class="num">4</div>
+  <div class="body">
+    <h2>Make a practice folder and sign in</h2>
+    <p>Paste these three lines, one at a time. They make a new folder, go inside it, and start Claude.</p>
 <pre><code>mkdir first-build
 cd first-build
-claude --permission-mode default
-</code></pre>
-<p>The first time, it opens your browser so you can sign in. Then come back to the terminal. If it asks whether you trust the folder, say yes, because you just made it.</p>
-<p>The last part, <code>--permission-mode default</code>, makes Claude ask you before it changes files. Without it, Claude may start in a mode that asks much less often.</p>
-<h2 id="5-say-hello">5. Say hello</h2>
-<p>Type this to Claude:</p>
-<pre><code>I'm new to this. In three short sentences, what can you do in this folder, and what will you ask me before doing?
-</code></pre>
-<p>If you got an answer, you have caught up. Type <code>/exit</code> to leave Claude, then <a href="/class/1/">go to step 1 of the class</a>.</p>
-<h2 id="four-rules-for-tonight">Four rules for tonight</h2>
-<ol>
-<li><strong>Read before you approve.</strong> Started the way shown above, Claude asks before it changes files and before most commands. If you don't understand a request, ask it to explain.</li>
-<li><strong>Never paste a password or key</strong> into the chat.</li>
-<li><strong>Stay in your practice folder.</strong> Don't start Claude in a folder with private or work files.</li>
-<li><strong>Press <code>Esc</code> to stop it</strong> at any time.</li>
-</ol>
-<h2 id="read-more-later">Read more later</h2>
-<p>Phillip Wessels' beginner posts cover each of these properly:</p>
-<ul>
-<li><a href="https://pawper.dev/l/operating-systems-terminals-shells/">Operating systems, terminals and shells</a></li>
-<li><a href="https://pawper.dev/l/the-command-line/">The command line</a></li>
-<li><a href="https://pawper.dev/l/editors-ides-installing-vs-code/">Installing VS Code</a></li>
-<li><a href="https://pawper.dev/l/guide-password-management-cybersecurity-beginners/">Passwords and basic security</a></li>
-<li><a href="https://pawper.dev/l/llms-ai-claude-tools/">AI and LLM tools</a></li>
-</ul>
-<p>Claude's own <a href="https://code.claude.com/docs/en/terminal-guide">terminal guide</a> and <a href="https://code.claude.com/docs/en/quickstart">quickstart</a> are good too.</p></main>
+claude --permission-mode default</code></pre>
+    <p>The first time, your browser opens so you can sign in. Do that, then come back to the terminal. If Claude asks whether you trust the folder, say <strong>yes</strong>. You just made it.</p>
+    <div class="note tip"><strong>What's that last bit?</strong> <code>--permission-mode default</code> means "ask me first". Claude checks with you before it changes anything. Without it, Claude may start in a mode that asks much less.</div>
+    <label class="done"><input type="checkbox"> <span>I'm signed in and Claude is open</span></label>
+  </div>
+</section>
+
+<section class="card" id="s5">
+  <div class="num">5</div>
+  <div class="body">
+    <h2>Say hello</h2>
+    <p>Paste this to Claude and press <kbd>Enter</kbd>:</p>
+<pre><code>I'm new to this. In three short sentences, what can you do in this folder, and what will you ask me before doing?</code></pre>
+    <div class="note see"><strong>You should see</strong> an answer. If you do, you're caught up. 🎉</div>
+    <p>Type <code>/exit</code> to leave Claude.</p>
+    <label class="done"><input type="checkbox"> <span>Claude said hello back</span></label>
+  </div>
+</section>
+
+<section class="finish">
+  <h2>You made it 🎉</h2>
+  <p>You're ready for the class.</p>
+  <p><a class="go" href="/class/1/">Go to step 1 of the class &rarr;</a></p>
+</section>
+
+<section class="habits">
+  <h2>Four good habits</h2>
+  <ul class="cards4">
+    <li><span>👀</span><strong>Read before you say yes.</strong> Claude asks before it changes files. Don't understand a request? Ask it to explain.</li>
+    <li><span>🤐</span><strong>Never paste a password or key</strong> into the chat.</li>
+    <li><span>📁</span><strong>Stay in your practice folder.</strong> Don't start Claude in a folder with private or work files.</li>
+    <li><span>✋</span><strong>Press <kbd>Esc</kbd> to stop it</strong> any time.</li>
+  </ul>
+</section>
+
+<section class="more">
+  <h2>Read more later</h2>
+  <p>Phillip Wessels' beginner posts explain each of these properly:</p>
+  <ul>
+    <li><a href="https://pawper.dev/l/operating-systems-terminals-shells/">Operating systems, terminals and shells</a></li>
+    <li><a href="https://pawper.dev/l/the-command-line/">The command line</a></li>
+    <li><a href="https://pawper.dev/l/editors-ides-installing-vs-code/">Installing VS Code</a></li>
+    <li><a href="https://pawper.dev/l/guide-password-management-cybersecurity-beginners/">Passwords and basic security</a></li>
+    <li><a href="https://pawper.dev/l/llms-ai-claude-tools/">AI and LLM tools</a></li>
+  </ul>
+  <p>Claude's own <a href="https://code.claude.com/docs/en/terminal-guide">terminal guide</a> and <a href="https://code.claude.com/docs/en/quickstart">quickstart</a> are good too.</p>
+</section>
+</main>
+
 </body>
 </html>

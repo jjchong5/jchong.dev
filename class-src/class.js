@@ -48,3 +48,26 @@ if (slides.length) {
   });
   show();
 }
+
+// Beginner page: show only the steps for your computer, and keep count of finished steps.
+if (document.body.classList.contains('start')) {
+  const ua = navigator.userAgent;
+  const phone = /iPhone|iPad|Android/.test(ua);
+  const guess = /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : '';
+  const pick = os => {
+    document.querySelectorAll('.osbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.os === os)));
+    document.querySelectorAll('.os').forEach(e => { e.hidden = !!os && !e.dataset.os.split(' ').includes(os); });
+  };
+  document.querySelectorAll('.osbtn').forEach(b => { b.onclick = () => pick(b.dataset.os); });
+  pick(phone ? '' : guess);
+
+  const boxes = [...document.querySelectorAll('.done input')];
+  const count = () => {
+    const n = boxes.filter(b => b.checked).length;
+    document.getElementById('bar').style.width = `${(n / boxes.length) * 100}%`;
+    document.getElementById('pcount').textContent = `${n} of ${boxes.length} done`;
+    document.body.classList.toggle('all', n === boxes.length);
+  };
+  boxes.forEach(b => b.addEventListener('change', count));
+  count();
+}

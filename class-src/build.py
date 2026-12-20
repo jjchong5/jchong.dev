@@ -78,8 +78,7 @@ def main():
 
     write(OUT / "start" / "index.html", page(
         "New here? Start on this page",
-        f'<main><p class="top"><a href="/class/">All classes</a></p>{md((SRC / "start.md").read_text(encoding="utf-8"))}</main>',
-        any_draft))
+        (SRC / "start.html").read_text(encoding="utf-8"), any_draft, "start"))
 
     items = []
     for c in classes:
