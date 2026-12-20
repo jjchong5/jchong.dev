@@ -48,7 +48,7 @@ claude --permission-mode default
 <summary>Show the answer</summary>
 <p>No, it's $73 over. Tacos are 32 × $9 = $288, and the stickers were $85. The sticker price is only in the notes from January 5, so an agent that reads one file will miss it. Yours may have looked there by itself. You want it to look every time.</p>
 </details>
-<p>Claude Code reads a file called <code>CLAUDE.md</code> each time it starts in a folder. Put your rules there. Start from these, and <strong>change at least two to match what you wrote down</strong>:</p>
+<p>Claude Code reads a file called <code>CLAUDE.md</code> each time it starts in a folder. Put your rules there. Claude doesn't make this file for you: you write it, or you ask Claude to. (Typing <code>/init</code> makes a first draft by reading a code project, and you still edit it.) Claude also keeps its own notes between sessions, but it chooses what to keep. <code>CLAUDE.md</code> is the part you control. Start from these, and <strong>change at least two to match what you wrote down</strong>:</p>
 <pre><code>Create a file called CLAUDE.md with these rules:
 
 # How I want recaps
@@ -105,7 +105,10 @@ Ask me questions, one at a time, until you know how I like it done and what usua
 <p><strong>2. Find the stale rules (10 min).</strong> This reports first and asks before it changes anything:</p>
 <pre><code>/doctor prompt-audit
 </code></pre>
-<p><strong>3. Put each rule where it belongs (20 min).</strong> Take your longest instruction file and sort every line:</p>
+<p><strong>3. Ask your agent to sort it (20 min).</strong> Take your longest instruction file and ask for a plan, not a change:</p>
+<pre><code>My CLAUDE.md is getting long. Make it more efficient: find what is stale, duplicated, contradictory, or only matters for some jobs, and say where each part should go (delete it, keep it, a skill, or a file read only when needed). Show me the plan. Don't change any files.
+</code></pre>
+<p>Read the plan before you say yes. Check it against this table:</p>
 <table>
 <thead>
 <tr>
@@ -127,11 +130,20 @@ Ask me questions, one at a time, until you know how I like it done and what usua
 <td>A skill</td>
 </tr>
 <tr>
+<td>A rule for only some files or folders</td>
+<td>A file in <code>.claude/rules/</code> with a <code>paths:</code> list, so it loads only for those files</td>
+</tr>
+<tr>
 <td>A rule that must never be broken</td>
 <td>A deny rule or a hook (a script that runs by itself at a set moment)</td>
 </tr>
 </tbody>
 </table>
+<p>Two things to know:</p>
+<ul>
+<li><strong>Linking with <code>@</code> doesn't save space.</strong> A file you <code>@</code>-link loads together with the <code>CLAUDE.md</code> that names it. Imports help you stay organized, but only a skill, a scoped rule, a file Claude opens when it needs it, or a deletion actually shrinks what loads. If you point to a file in plain words, keep a one-line pointer, because Claude may skip it.</li>
+<li><strong>Fewer lines isn't the main win.</strong> In our test, a 51-line file was only about 500 tokens. What the agent found was rules that contradicted each other, like "run <code>tally.py</code>" for a script that had been deleted.</li>
+</ul>
 <p><strong>4. Prove one rule works (20 min).</strong> Pick a rule you care about and a task that tests it. Run the task three times with the rule and three times without, in a fresh session each time. Keep the rule only if you can see the difference.</p>
 <p><strong>5. Bring your result to step 5.</strong> The best trades are rules you deleted and rules that came from something going wrong.</p>
 <h2 id="keep-going">Keep going</h2>

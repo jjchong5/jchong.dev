@@ -173,3 +173,7 @@ summary { cursor: pointer; font-weight: 600; }
   .start .num { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .start #bar { transition: none; } }
+
+.start .idea { margin: 2rem 0 1rem; padding: 1.25rem; background: var(--blue-soft); border-radius: 20px; }
+.start .idea h2 { margin-top: 0; }
+.start .idea p:last-child { margin-bottom: 0; }

@@ -55,7 +55,7 @@ No, it's $73 over. Tacos are 32 × $9 = $288, and the stickers were $85. The sti
 
 </details>
 
-Claude Code reads a file called `CLAUDE.md` each time it starts in a folder. Put your rules there. Start from these, and **change at least two to match what you wrote down**:
+Claude Code reads a file called `CLAUDE.md` each time it starts in a folder. Put your rules there. Claude doesn't make this file for you: you write it, or you ask Claude to. (Typing `/init` makes a first draft by reading a code project, and you still edit it.) Claude also keeps its own notes between sessions, but it chooses what to keep. `CLAUDE.md` is the part you control. Start from these, and **change at least two to match what you wrote down**:
 
 ```
 Create a file called CLAUDE.md with these rules:
@@ -151,14 +151,26 @@ For people who already use an agent every day. Work in a project you know well. 
 /doctor prompt-audit
 ```
 
-**3. Put each rule where it belongs (20 min).** Take your longest instruction file and sort every line:
+**3. Ask your agent to sort it (20 min).** Take your longest instruction file and ask for a plan, not a change:
+
+```
+My CLAUDE.md is getting long. Make it more efficient: find what is stale, duplicated, contradictory, or only matters for some jobs, and say where each part should go (delete it, keep it, a skill, or a file read only when needed). Show me the plan. Don't change any files.
+```
+
+Read the plan before you say yes. Check it against this table:
 
 | The line is… | Put it in |
 |---|---|
 | Something the agent could find by reading the project | Nowhere. Delete it |
 | A fact or preference that matters in most sessions | `CLAUDE.md` or `AGENTS.md` |
 | Steps for one kind of job | A skill |
+| A rule for only some files or folders | A file in `.claude/rules/` with a `paths:` list, so it loads only for those files |
 | A rule that must never be broken | A deny rule or a hook (a script that runs by itself at a set moment) |
+
+Two things to know:
+
+- **Linking with `@` doesn't save space.** A file you `@`-link loads together with the `CLAUDE.md` that names it. Imports help you stay organized, but only a skill, a scoped rule, a file Claude opens when it needs it, or a deletion actually shrinks what loads. If you point to a file in plain words, keep a one-line pointer, because Claude may skip it.
+- **Fewer lines isn't the main win.** In our test, a 51-line file was only about 500 tokens. What the agent found was rules that contradicted each other, like "run `tally.py`" for a script that had been deleted.
 
 **4. Prove one rule works (20 min).** Pick a rule you care about and a task that tests it. Run the task three times with the rule and three times without, in a fresh session each time. Keep the rule only if you can see the difference.
 
