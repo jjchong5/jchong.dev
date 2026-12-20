@@ -1,0 +1,3 @@
+class-src/1/starter/** text eol=lf
+site/class/** text eol=lf
+*.zip binary

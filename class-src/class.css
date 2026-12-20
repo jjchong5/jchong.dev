@@ -32,6 +32,10 @@ button {
   font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
   border-radius: 8px; padding: .4rem 1rem; cursor: pointer;
 }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); }
+details { margin: 1rem 0; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+summary { cursor: pointer; font-weight: 600; }
 
 /* Projector deck: always light, which reads best in a lit room */
 .deck {
@@ -42,6 +46,9 @@ button {
 .deck section.on { display: flex; }
 .deck h1 { font-size: 2em; margin: 0 0 .5em; }
 .deck p { margin: .4em 0; }
+.deck ol { margin: .4em 0; padding-left: 1.3em; }
+.deck thead { display: none; }
+.deck td { padding: .35em 1.5em .35em 0; }
 .codes { display: flex; gap: 8vw; }
 .codes a { display: flex; flex-direction: column; text-decoration: none; line-height: 1.35; }
 .qr { width: min(36vw, 50vh); background: #fff; margin-left: -1vh; }

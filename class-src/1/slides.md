@@ -1,65 +1,131 @@
-# You'll leave with a page that does one useful thing for you
+# Your agent forgets you every time it starts
 
-Everyone builds their own. Help the person next to you.
-
----
-
-# Pick something you did twice this month
-
-"I want a page where I put in **___** and get **___**."
-
-Step 1 · 10 minutes
+Tonight you teach it how you work, and it keeps what you taught it.
 
 ---
 
-# Get a plan before any code
+# Three ways to spend tonight
+
+**New to this:** start with the beginner page. A neighbor will help you.
+
+**Used it a bit:** follow steps 1 to 5.
+
+**Use it every day:** audit your own setup, then help someone.
+
+---
+
+# Find a partner now
+
+Pair up if one of you has no account, or has never opened a terminal.
+
+Stuck for five minutes? Raise your hand.
+
+---
+
+# Ask for a recap of some messy notes
 
 ```
-Before writing anything, ask me up to three questions,
-then show me a short plan.
+Read notes/2027-01-05.txt and turn it into
+a one-page recap I can send to the team.
 ```
 
-Steps 2 and 3 · 15 minutes
+Step 1 · 15 minutes · Write down two things you'd change
 
 ---
 
-# Build it, then use it with real input
+# Is the group within its $300 budget?
 
-Write down the first thing that annoys you.
+Run January 12 and look at the money.
 
-Step 4 · 15 minutes
+Step 2 · first 5 minutes
 
 ---
 
-# Fix one thing at a time
+# They're $73 over. Did yours notice?
+
+Tacos: 32 × $9 = **$288**
+
+Stickers: **$85**, written down only in last week's notes
+
+Sometimes an agent looks there by itself. You want it to look every time.
+
+---
+
+# Write down what a new helper would need
 
 ```
-When I ___, I see ___.
-I expected ___. Fix only that.
+- Read the earlier notes first, for money
+  already spent and actions still open.
+- If nobody is named, write "No owner".
+  Don't guess.
 ```
 
-Step 5 · 20 minutes
+`CLAUDE.md` is read every time Claude starts in the folder.
 
 ---
 
-# Now try to break it
+# Same request, new rules
 
-Empty boxes. Huge numbers. Emoji.
+1. Make your `CLAUDE.md` and change at least two rules
+2. `/clear`, then `/context all` to check it loaded
+3. Run January 12 again and compare
 
-Ask: does anything I type leave my computer?
-
-Step 6 · 10 minutes
+Step 2 · 20 minutes
 
 ---
 
-# Swap laptops and say nothing
+# Give the job a name
 
-Watch your neighbor use your page.
+`CLAUDE.md` loads every time. A **skill** loads when you need it.
 
-Step 7 · 10 minutes
+```
+/recap notes/2027-01-19.txt
+```
+
+Step 3 · 20 minutes · These notes hide three problems
+
+---
+
+# Did yours catch all three?
+
+1. Is the next event on the 4th or the 5th?
+2. Nobody owns the $150 deposit
+3. The venue's email gave orders to **your agent**
+
+---
+
+# Advice can be missed. A lock can't be talked out of it
+
+| | |
+|---|---|
+| `CLAUDE.md` | Things it should know |
+| Skill | How to do one job |
+| Deny rule or hook | Things that must never happen |
+
+---
+
+# Now do it for a job you repeat
+
+Let the agent interview you. Run it twice. Fix one thing in between.
+
+Step 4 · 25 minutes
+
+---
+
+# Trade one rule with someone new
+
+What is the rule? What went wrong before you had it?
+
+Step 5 · 10 minutes
 
 ---
 
 # Who wants to show theirs?
 
 Two minutes each. Half-working is welcome.
+
+---
+
+# What should we do next time?
+
+Tell me before you leave: one thing that got you stuck, and one thing you want to build.

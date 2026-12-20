@@ -7,6 +7,7 @@ import html
 import json
 import re
 import shutil
+import zipfile
 from pathlib import Path
 
 import markdown
@@ -19,7 +20,7 @@ PREVIEW = "wip-class.jchong-dev.pages.dev"
 
 
 def md(text):
-    return markdown.markdown(text, extensions=["fenced_code", "tables", "sane_lists", "toc"])
+    return markdown.markdown(text, extensions=["fenced_code", "tables", "sane_lists", "toc", "md_in_html"])
 
 
 def page(title, body, draft, cls=""):
@@ -54,6 +55,18 @@ def qr(name, path):
     return f'<img class="qr" src="/class/qr/live/{name}.svg" alt="QR code for {LIVE}{path}">'
 
 
+def starter_zip(src, dest):
+    """Zip the practice files with fixed times, so rebuilding doesn't change the file."""
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(src.rglob("*")):
+            if f.is_file():
+                info = zipfile.ZipInfo(f"recap-class/{f.relative_to(src).as_posix()}", (2027, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.create_system = 3
+                info.external_attr = 0o644 << 16
+                z.writestr(info, f.read_bytes().replace(b"\r\n", b"\n"))
+
+
 def main():
     classes = json.loads((SRC / "classes.json").read_text(encoding="utf-8"))
     shutil.rmtree(OUT, ignore_errors=True)
@@ -73,7 +86,7 @@ def main():
         n, title = c["n"], html.escape(c["title"])
         src, base = SRC / str(n), f"/class/{n}/"
         meta = f'{html.escape(c["date"])} · {html.escape(c["place"])}'
-        note = '<p class="draft">Placeholder class. Not scheduled.</p>' if c["draft"] else ""
+        note = '<p class="draft">Not scheduled yet.</p>' if c["draft"] else ""
         write(OUT / str(n) / "index.html", page(c["title"], f"""<main>
 <p class="top"><a href="/class/">All classes</a> <a href="{base}slides/">Slides</a></p>
 <h1>{title}</h1>
@@ -82,6 +95,9 @@ def main():
 <p class="new"><a href="/class/start/">Never used a terminal or a coding agent? Start here first.</a></p>
 {md((src / "steps.md").read_text(encoding="utf-8"))}
 </main>""", c["draft"]))
+
+        if (src / "starter").is_dir():
+            starter_zip(src / "starter", OUT / str(n) / "starter.zip")
 
         first = f"""<h1>{title}</h1>
 <div class="codes">

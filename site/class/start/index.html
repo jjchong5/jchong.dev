@@ -41,17 +41,18 @@
 <h2 id="4-make-a-folder-and-sign-in">4. Make a folder and sign in</h2>
 <pre><code>mkdir first-build
 cd first-build
-claude
+claude --permission-mode default
 </code></pre>
-<p>The first time, it opens your browser so you can sign in. Then come back to the terminal.</p>
+<p>The first time, it opens your browser so you can sign in. Then come back to the terminal. If it asks whether you trust the folder, say yes, because you just made it.</p>
+<p>The last part, <code>--permission-mode default</code>, makes Claude ask you before it changes files. Without it, Claude may start in a mode that asks much less often.</p>
 <h2 id="5-say-hello">5. Say hello</h2>
 <p>Type this to Claude:</p>
 <pre><code>I'm new to this. In three short sentences, what can you do in this folder, and what will you ask me before doing?
 </code></pre>
-<p>If you got an answer, you have caught up. <a href="/class/1/">Go to the class steps</a>.</p>
+<p>If you got an answer, you have caught up. Type <code>/exit</code> to leave Claude, then <a href="/class/1/">go to step 1 of the class</a>.</p>
 <h2 id="four-rules-for-tonight">Four rules for tonight</h2>
 <ol>
-<li><strong>Read before you approve.</strong> Claude asks before it changes files or runs commands. If you don't understand a request, ask it to explain.</li>
+<li><strong>Read before you approve.</strong> Started the way shown above, Claude asks before it changes files and before most commands. If you don't understand a request, ask it to explain.</li>
 <li><strong>Never paste a password or key</strong> into the chat.</li>
 <li><strong>Stay in your practice folder.</strong> Don't start Claude in a folder with private or work files.</li>
 <li><strong>Press <code>Esc</code> to stop it</strong> at any time.</li>

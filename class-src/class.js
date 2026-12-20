@@ -1,6 +1,7 @@
-// On the preview site, show QR codes that open the preview site.
+// On the preview site, QR codes and download commands point at the preview site.
 if (location.hostname.endsWith('.pages.dev')) {
   document.querySelectorAll('.qr').forEach(i => { i.src = i.src.replace('/live/', '/preview/'); });
+  document.querySelectorAll('pre code').forEach(c => { c.textContent = c.textContent.replaceAll('https://jchong.dev', location.origin); });
 }
 
 // Copy buttons on the follow-along pages.

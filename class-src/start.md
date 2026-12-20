@@ -50,10 +50,12 @@ You should see a version number. If it says `claude` is not found, use the [offi
 ```
 mkdir first-build
 cd first-build
-claude
+claude --permission-mode default
 ```
 
-The first time, it opens your browser so you can sign in. Then come back to the terminal.
+The first time, it opens your browser so you can sign in. Then come back to the terminal. If it asks whether you trust the folder, say yes, because you just made it.
+
+The last part, `--permission-mode default`, makes Claude ask you before it changes files. Without it, Claude may start in a mode that asks much less often.
 
 ## 5. Say hello
 
@@ -63,11 +65,11 @@ Type this to Claude:
 I'm new to this. In three short sentences, what can you do in this folder, and what will you ask me before doing?
 ```
 
-If you got an answer, you have caught up. [Go to the class steps](/class/1/).
+If you got an answer, you have caught up. Type `/exit` to leave Claude, then [go to step 1 of the class](/class/1/).
 
 ## Four rules for tonight
 
-1. **Read before you approve.** Claude asks before it changes files or runs commands. If you don't understand a request, ask it to explain.
+1. **Read before you approve.** Started the way shown above, Claude asks before it changes files and before most commands. If you don't understand a request, ask it to explain.
 2. **Never paste a password or key** into the chat.
 3. **Stay in your practice folder.** Don't start Claude in a folder with private or work files.
 4. **Press `Esc` to stop it** at any time.
